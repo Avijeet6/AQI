@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AQI Monitor{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h2>Hello, {{ username }}! <span class="wave">👋</span></h2>
+        <p>Check the air quality in your city today.</p>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city name (e.g., London, Tokyo)" />
+            <button id="search-btn" class="btn btn-primary"><i class="fas fa-search"></i> Check AQI</button>
+        </div>
+        <p class="error-msg" id="error-msg" style="display: none;"></p>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="loader" style="display: none;">
+        <div class="spinner"></div>
+        <p>Fetching latest air quality data...</p>
+    </div>
+
+    <!-- Results Section -->
+    <div id="result-section" class="result-section" style="display: none;">
+        <div class="aqi-card">
+            <div class="aqi-header">
+                <h3 id="city-name">City Name</h3>
+                <span id="data-source" class="source-tag">Source: WAQI</span>
+            </div>
+
+            <div class="aqi-body">
+                <div class="aqi-value-container">
+                    <span id="aqi-value" class="aqi-value">--</span>
+                    <span class="aqi-label">US AQI</span>
+                </div>
+                <div class="aqi-status">
+                    <h4 id="aqi-category">Category</h4>
+                    <p id="aqi-suggestion">Health suggestion will appear here.</p>
+                </div>
+            </div>
+
+            <div class="aqi-dial">
+                <div id="dial-indicator" class="dial-indicator"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

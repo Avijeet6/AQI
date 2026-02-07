@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - AQI Monitor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Breathe Cleaner, Live Better</h1>
+        <p>Real-time Air Quality Index monitoring for cities worldwide. Join us to track the air you breathe.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2938/2938260.png" alt="Clean Air Illustration"
+            class="floating-img">
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <i class="fas fa-globe-americas"></i>
+        <h3>Global Data</h3>
+        <p>Access air quality data from thousands of stations around the world.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Health Advice</h3>
+        <p>Get instant health recommendations based on current AQI levels.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Mobile Ready</h3>
+        <p>Check AQI on the go with our fully responsive design.</p>
+    </div>
+</section>
+{% endblock %}
